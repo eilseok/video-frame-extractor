@@ -1,0 +1,151 @@
+{
+  "$schema": "https://apify.com/schemas/v1/input.ide.json",
+  "title": "Video Frame Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "videoUrls": {
+      "title": "Video file URLs",
+      "type": "array",
+      "description": "Direct HTTP(S) links to video files (MP4, MOV, WEBM, MKV, M4V, TS). Platform page links (YouTube, TikTok, Instagram, X, Vimeo watch pages) are NOT supported — this Actor never scrapes those sites.",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "prefill": [
+        "https://raw.githubusercontent.com/eilseok/video-frame-extractor/main/samples/sample.mp4"
+      ],
+      "example": [
+        "https://your-bucket.s3.amazonaws.com/clip.mp4"
+      ]
+    },
+    "mode": {
+      "title": "Extraction mode",
+      "type": "string",
+      "enum": [
+        "auto",
+        "keyframes",
+        "count",
+        "interval",
+        "timestamps",
+        "captions"
+      ],
+      "enumTitles": [
+        "Auto — scene cuts + even top-up",
+        "Scene-cut keyframes only",
+        "N evenly spaced frames",
+        "One frame every N seconds",
+        "Exact timestamps",
+        "One frame per SRT/VTT caption"
+      ],
+      "default": "auto",
+      "prefill": "auto",
+      "description": "auto: strongest scene cuts topped up with evenly spaced frames to frameCount. captions: one frame at the midpoint of each subtitle cue (paste SRT/VTT in captionsText)."
+    },
+    "frameCount": {
+      "title": "Frames per video (auto/count)",
+      "type": "integer",
+      "default": 12,
+      "prefill": 6,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "intervalSeconds": {
+      "title": "Interval seconds (interval mode)",
+      "type": "number",
+      "default": 10,
+      "minimum": 0.1
+    },
+    "timestamps": {
+      "title": "Timestamps (timestamps mode)",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "description": "Accepts 90, 1:30, 00:01:30.500. Example: [\"0\", \"1:30\", \"00:02:15.500\"]",
+      "prefill": [
+        "0",
+        "1:30",
+        "00:02:15.500"
+      ]
+    },
+    "captionsText": {
+      "title": "SRT/VTT captions (captions mode)",
+      "type": "string",
+      "editor": "textarea",
+      "description": "Paste an SRT or VTT subtitle file. One frame is taken at the midpoint of every cue, and the cue text is attached to that frame.",
+      "prefill": "1\n00:00:01,000 --> 00:00:04,000\nFirst caption\n\n2\n00:00:04,500 --> 00:00:08,000\nSecond caption"
+    },
+    "startTimeSec": {
+      "title": "Start time (s)",
+      "type": "number",
+      "minimum": 0,
+      "description": "Optional window start. Empty = from the beginning."
+    },
+    "endTimeSec": {
+      "title": "End time (s)",
+      "type": "number",
+      "minimum": 0
+    },
+    "sceneThreshold": {
+      "title": "Scene cut threshold",
+      "type": "number",
+      "default": 0.3,
+      "minimum": 0.05,
+      "maximum": 0.9,
+      "description": "Lower = more cuts (ffmpeg scene score)."
+    },
+    "maxFramesPerVideo": {
+      "title": "Max frames per video",
+      "type": "integer",
+      "default": 40,
+      "minimum": 1,
+      "maximum": 300
+    },
+    "imageFormat": {
+      "title": "Image format",
+      "type": "string",
+      "enum": [
+        "jpg",
+        "png",
+        "webp"
+      ],
+      "default": "jpg"
+    },
+    "maxWidth": {
+      "title": "Max width px",
+      "type": "integer",
+      "default": 1280,
+      "minimum": 0,
+      "maximum": 4096,
+      "description": "0 = original resolution. 1280 matches YouTube thumbnail size."
+    },
+    "jpegQuality": {
+      "title": "JPEG quality (2=highest … 12=smallest)",
+      "type": "integer",
+      "default": 3,
+      "minimum": 2,
+      "maximum": 12
+    },
+    "contactSheet": {
+      "title": "Create contact sheet",
+      "type": "boolean",
+      "default": true
+    },
+    "maxSourceSizeMb": {
+      "title": "Max source size (MB)",
+      "type": "integer",
+      "default": 500,
+      "minimum": 10,
+      "maximum": 3000,
+      "description": "Larger files are skipped (error row, no charge)."
+    }
+  },
+  "required": [
+    "videoUrls"
+  ]
+}

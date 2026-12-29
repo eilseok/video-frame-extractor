@@ -1,0 +1,12 @@
+# Apify / Python local artifacts
+storage/
+.local-run/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/

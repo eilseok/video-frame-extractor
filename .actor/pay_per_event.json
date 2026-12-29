@@ -1,0 +1,12 @@
+{
+  "frame-extracted": {
+    "eventTitle": "Frame extracted",
+    "eventDescription": "One frame image (JPG, PNG or WEBP) saved to the key-value store and listed in the dataset row. Charged only after the frame is delivered.",
+    "eventPriceUsd": 0.0015
+  },
+  "video-mb": {
+    "eventTitle": "Source video MB",
+    "eventDescription": "One started megabyte of the source video downloaded (1 MB = 1,000,000 bytes, rounded up), charged once per video that delivered at least one frame. $0.00030 per MB equals $0.30 per GB.",
+    "eventPriceUsd": 0.0003
+  }
+}

@@ -1,0 +1,13 @@
+.git
+.github
+storage
+.local-run
+.pytest_cache
+__pycache__
+**/__pycache__
+*.pyc
+.venv
+venv
+.env
+tests
+samples

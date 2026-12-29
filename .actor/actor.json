@@ -1,0 +1,23 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "video-frame-extractor",
+  "title": "Video Frame Extractor — Keyframes, SRT Caption Frames & Contact Sheet for AI",
+  "description": "Extract keyframes, scene cuts, even frames or one per SRT/VTT caption from an MP4/MOV/WEBM link. Contact sheet + AI-ready JSON. $1.50 per 1,000 frames; failed videos free.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "defaultMemoryMbytes": 2048,
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096,
+  "usesStandbyMode": false,
+  "meta": {
+    "generatedBy": "actor author"
+  }
+}

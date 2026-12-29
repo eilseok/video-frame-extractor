@@ -1,0 +1,117 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "title": "Video Frame Extractor dataset",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "videoUrl": {
+        "type": ["string", "null"],
+        "description": "The direct video file URL that was processed."
+      },
+      "status": {
+        "type": "string",
+        "enum": ["succeeded", "failed", "skipped"],
+        "description": "succeeded: frames were delivered and charged. failed: an error occurred, nothing charged. skipped: not processed (file too large, or the run hit the user's charge limit), nothing charged."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["auto", "keyframes", "count", "interval", "timestamps", "captions"],
+        "description": "Extraction mode that was used."
+      },
+      "durationSec": {
+        "type": ["number", "null"],
+        "description": "Video duration in seconds."
+      },
+      "width": {
+        "type": ["integer", "null"],
+        "description": "Source video width in pixels."
+      },
+      "height": {
+        "type": ["integer", "null"],
+        "description": "Source video height in pixels."
+      },
+      "frameCount": {
+        "type": "integer",
+        "description": "Number of frame images that were saved and delivered."
+      },
+      "framesRequested": {
+        "type": "integer",
+        "description": "Number of frame timestamps that were planned for extraction."
+      },
+      "frames": {
+        "type": "array",
+        "description": "Delivered frames. Each item has index, timestampSec, timestamp (HH:MM:SS.mmm), sceneScore, sharpness, key, url, width, height, bytes and caption ({startSec, endSec, text} in captions mode, otherwise null)."
+      },
+      "contactSheetUrl": {
+        "type": ["string", "null"],
+        "description": "Public URL of the labeled contact sheet PNG (null when contactSheet is off or the row failed)."
+      },
+      "contactSheet": {
+        "type": ["object", "null"],
+        "description": "Contact sheet details: key, url, columns, rows, width, height, bytes."
+      },
+      "errorCode": {
+        "type": ["string", "null"],
+        "description": "Machine readable error code for failed or skipped rows (see README error table)."
+      },
+      "errorMessage": {
+        "type": ["string", "null"],
+        "description": "Human readable explanation for failed or skipped rows."
+      },
+      "error": {
+        "type": ["object", "null"],
+        "description": "Object form of the error: {code, message}; null when succeeded."
+      },
+      "video": {
+        "type": ["object", "null"],
+        "description": "Video metadata: durationSec, width, height, fps, codec, sizeBytes, bitRate."
+      },
+      "billed": {
+        "type": "object",
+        "description": "What this video was charged: frames (frame-extracted count), sourceMb (video-mb count, started MB rounded up), sourceGb (source size in GB), started (true when the video was billable), estimatedUsd (user price estimate excluding the run start event)."
+      },
+      "warnings": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "Non-fatal notes, e.g. timestamps outside the video range that were skipped."
+      }
+    },
+    "required": ["status", "mode", "frameCount", "frames"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "videoUrl",
+          "status",
+          "mode",
+          "durationSec",
+          "width",
+          "height",
+          "frameCount",
+          "contactSheetUrl",
+          "errorCode",
+          "errorMessage"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "videoUrl": {"label": "Video URL", "format": "link"},
+          "status": {"label": "Status", "format": "text"},
+          "mode": {"label": "Mode", "format": "text"},
+          "durationSec": {"label": "Duration (s)", "format": "number"},
+          "width": {"label": "Width", "format": "number"},
+          "height": {"label": "Height", "format": "number"},
+          "frameCount": {"label": "Frames", "format": "number"},
+          "contactSheetUrl": {"label": "Contact sheet", "format": "image"},
+          "errorCode": {"label": "Error code", "format": "text"},
+          "errorMessage": {"label": "Error message", "format": "text"}
+        }
+      }
+    }
+  }
+}
