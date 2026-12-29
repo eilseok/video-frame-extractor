@@ -637,9 +637,19 @@ class ApifySink:
 
     def __init__(self, actor: Any) -> None:
         self._actor = actor
+        self._store: Any = None
 
     async def save_bytes(self, key: str, data: bytes, content_type: str) -> str:
         await self._actor.set_value(key, data, content_type=content_type)
+        open_store = getattr(self._actor, "open_key_value_store", None)
+        if callable(open_store):
+            if self._store is None:
+                self._store = await open_store()
+            get_public_url = getattr(self._store, "get_public_url", None)
+            if callable(get_public_url):
+                signed_url = await get_public_url(key)
+                if signed_url:
+                    return str(signed_url)
         configuration = getattr(self._actor, "configuration", None)
         store_id = (
             getattr(configuration, "default_key_value_store_id", None)

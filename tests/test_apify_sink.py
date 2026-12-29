@@ -35,6 +35,23 @@ class FakeActor:
         return FakeChargeResult(self.limit_on == event_name)
 
 
+def test_apify_sink_uses_signed_public_url_when_store_supports_it():
+    class FakeStore:
+        async def get_public_url(self, key):
+            return f"https://api.apify.com/v2/key-value-stores/STORE123/records/{key}?signature=sig123"
+
+    actor = FakeActor()
+
+    async def open_key_value_store():
+        return FakeStore()
+
+    actor.open_key_value_store = open_key_value_store
+    sink = ApifySink(actor)
+    url = asyncio.run(sink.save_bytes("frames_0_0001-00-00-00.000.jpg", b"\xff\xd8\xff", "image/jpeg"))
+    assert url == "https://api.apify.com/v2/key-value-stores/STORE123/records/frames_0_0001-00-00-00.000.jpg?signature=sig123"
+    assert actor.values["frames_0_0001-00-00-00.000.jpg"] == (b"\xff\xd8\xff", "image/jpeg")
+
+
 def test_apify_sink_saves_frames_and_builds_public_urls():
     actor = FakeActor()
     sink = ApifySink(actor)
