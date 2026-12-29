@@ -73,6 +73,10 @@ def test_input_schema_shape_and_prefill():
     assert props["frameCount"]["prefill"] == 6
     assert props["timestamps"]["prefill"] == ["0", "1:30", "00:02:15.500"]
     assert "-->" in props["captionsText"]["prefill"]
+    # Apify requires a title and a description on every property.
+    for name, prop in props.items():
+        assert prop.get("title"), name
+        assert prop.get("description"), name
     # The prefilled sample URL must be a direct .mp4 file link, not a platform page.
     assert props["videoUrls"]["prefill"][0].endswith("/samples/sample.mp4")
 

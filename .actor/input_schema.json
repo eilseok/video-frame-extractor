@@ -51,13 +51,15 @@
       "default": 12,
       "prefill": 6,
       "minimum": 1,
-      "maximum": 100
+      "maximum": 100,
+      "description": "Target number of frames for auto and count modes (auto tops up to this many). Capped by maxFramesPerVideo."
     },
     "intervalSeconds": {
       "title": "Interval seconds (interval mode)",
       "type": "number",
       "default": 10,
-      "minimum": 0.1
+      "minimum": 0.1,
+      "description": "Seconds between frames in interval mode (minimum 0.1)."
     },
     "timestamps": {
       "title": "Timestamps (timestamps mode)",
@@ -89,7 +91,8 @@
     "endTimeSec": {
       "title": "End time (s)",
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Optional time window end in seconds. Empty = until the end of the video."
     },
     "sceneThreshold": {
       "title": "Scene cut threshold",
@@ -104,7 +107,8 @@
       "type": "integer",
       "default": 40,
       "minimum": 1,
-      "maximum": 300
+      "maximum": 300,
+      "description": "Hard cap on frames per video in every mode."
     },
     "imageFormat": {
       "title": "Image format",
@@ -114,7 +118,8 @@
         "png",
         "webp"
       ],
-      "default": "jpg"
+      "default": "jpg",
+      "description": "Image format of the saved frames."
     },
     "maxWidth": {
       "title": "Max width px",
@@ -129,12 +134,14 @@
       "type": "integer",
       "default": 3,
       "minimum": 2,
-      "maximum": 12
+      "maximum": 12,
+      "description": "JPEG quality: 2 = highest quality, 12 = smallest file. For WEBP this maps to a 10-100 quality value."
     },
     "contactSheet": {
       "title": "Create contact sheet",
       "type": "boolean",
-      "default": true
+      "default": true,
+      "description": "Create a labeled PNG contact sheet of the delivered frames."
     },
     "maxSourceSizeMb": {
       "title": "Max source size (MB)",
