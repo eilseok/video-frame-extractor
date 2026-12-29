@@ -38,9 +38,9 @@ class FakeActor:
 def test_apify_sink_saves_frames_and_builds_public_urls():
     actor = FakeActor()
     sink = ApifySink(actor)
-    url = asyncio.run(sink.save_bytes("frames/0/0001-00-00-00.000.jpg", b"\xff\xd8\xff", "image/jpeg"))
-    assert url == "https://api.apify.com/v2/key-value-stores/STORE123/records/frames%2F0%2F0001-00-00-00.000.jpg"
-    assert actor.values["frames/0/0001-00-00-00.000.jpg"] == (b"\xff\xd8\xff", "image/jpeg")
+    url = asyncio.run(sink.save_bytes("frames_0_0001-00-00-00.000.jpg", b"\xff\xd8\xff", "image/jpeg"))
+    assert url == "https://api.apify.com/v2/key-value-stores/STORE123/records/frames_0_0001-00-00-00.000.jpg"
+    assert actor.values["frames_0_0001-00-00-00.000.jpg"] == (b"\xff\xd8\xff", "image/jpeg")
 
 
 def test_apify_sink_pushes_rows():

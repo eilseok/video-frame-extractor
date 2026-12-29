@@ -516,7 +516,7 @@ async def process_video(index: int, url: str, options: Options, sink: Sink) -> P
                 stats = sheet.image_stats(data)
                 stamp = timeparse.format_timestamp(planned_frame.time_sec)
                 key = (
-                    f"frames/{index}/{position + 1:04d}-{timeparse.format_key_timestamp(planned_frame.time_sec)}"
+                    f"frames_{index}_{position + 1:04d}-{timeparse.format_key_timestamp(planned_frame.time_sec)}"
                     f".{options.image_format}"
                 )
                 public_url = await sink.save_bytes(key, data, MIME_TYPES[options.image_format])

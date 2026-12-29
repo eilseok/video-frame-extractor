@@ -112,8 +112,8 @@ Frame object:
   "timestamp": "00:00:00.000",
   "sceneScore": null,
   "sharpness": 23.2,
-  "key": "frames/0/0001-00-00-00.000.jpg",
-  "url": "https://api.apify.com/v2/key-value-stores/<storeId>/records/frames%2F0%2F0001-00-00-00.000.jpg",
+  "key": "frames_0_0001-00-00-00.000.jpg",
+  "url": "https://api.apify.com/v2/key-value-stores/<storeId>/records/frames_0_0001-00-00-00.000.jpg",
   "width": 1280,
   "height": 720,
   "bytes": 41234,
@@ -127,7 +127,7 @@ Frame object:
 
 ### Key-value store layout
 
-- `frames/<videoIndex>/<frameNumber>-<HH>-<MM>-<SS>.<mmm>.<ext>` — one image per delivered frame, e.g. `frames/0/0001-00-00-02.500.jpg`.
+- `frames_<videoIndex>_<frameNumber>-<HH>-<MM>-<SS>.<mmm>.<ext>` — one image per delivered frame, e.g. `frames_0_0001-00-00-02.500.jpg`.
 - `contact-sheet-<videoIndex>.png` — the labeled contact sheet.
 
 Video indexes follow the order of `videoUrls` (0-based), so failed URLs keep their index.

@@ -57,9 +57,9 @@ def test_auto_mode_end_to_end(http_base, sample_path):
         assert frame["bytes"] > 0
         assert frame["caption"] is None
         assert frame["url"].startswith("https://kv.test/")
-        assert frame["key"].startswith("frames/0/")
+        assert frame["key"].startswith("frames_0_")
         assert frame["key"].endswith(".jpg")
-    assert frames[0]["key"] == "frames/0/0001-00-00-00.000.jpg"
+    assert frames[0]["key"] == "frames_0_0001-00-00-00.000.jpg"
 
     # Every frame plus the contact sheet was stored in the key-value store.
     expected_keys = [frame["key"] for frame in frames] + ["contact-sheet-0.png"]
@@ -332,5 +332,5 @@ def test_direct_options_object_can_be_used_with_custom_limit(http_base):
     outcome = asyncio.run(process_video(3, f"{http_base}/video.mp4", options, sink))
     row = outcome.row
     assert row["status"] == "succeeded"
-    assert row["frames"][0]["key"].startswith("frames/3/")
+    assert row["frames"][0]["key"].startswith("frames_3_")
     assert sink.charges[0] == ("frame-extracted", 1)
